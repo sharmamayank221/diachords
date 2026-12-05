@@ -13,7 +13,7 @@ interface SEOProps {
 
 const SITE_NAME = "ChordsofGuitar";
 const SITE_URL = "https://chordsofguitar.com";
-const DEFAULT_OG_IMAGE = "/icons/icon-512x512.png";
+const DEFAULT_OG_IMAGE = "/og-default.png";
 
 export default function SEO({
   title,
@@ -68,8 +68,8 @@ export default function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={imageUrl} />
-      <meta property="og:image:width" content="512" />
-      <meta property="og:image:height" content="512" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content="en_US" />
       
@@ -148,3 +148,13 @@ export const createHowToSchema = (name: string, description: string, steps: stri
   })),
 });
 
+
+export const createFaqSchema = (faqs: { q: string; a: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+});

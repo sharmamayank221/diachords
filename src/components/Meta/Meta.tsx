@@ -19,7 +19,7 @@ const MetaTags: FC<{
   title, 
   description, 
   url, 
-  image = "/icons/icon-512x512.png",
+  image = "/og-default.png",
   chordKey,
   chordSuffix 
 }) => {

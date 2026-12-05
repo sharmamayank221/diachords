@@ -8,6 +8,7 @@ import { getChordStringNotes } from "@/helpers/chordNotes";
 import { initAudio } from "@/utils/audioUtils";
 import { playProgression, strum } from "@/utils/strum";
 import { track } from "@/lib/analytics";
+import RecentChords from "@/components/RecentChords";
 
 const HERO_CHORDS = ["G", "C", "D", "Em", "Am", "F"];
 const TOOLS = [
@@ -299,6 +300,8 @@ export default function HomePage() {
 
           <HeroChordCard />
         </section>
+
+        <RecentChords className="mb-12 md:mb-16" />
 
         {/* ── Popular chords ── */}
         <section className="mb-16 md:mb-24" aria-labelledby="popular-heading">
