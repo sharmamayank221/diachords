@@ -121,7 +121,7 @@ export default function App({ Component, pageProps }: AppProps) {
             <meta property="og:site_name" content="ChordsofGuitar.com" />
             <meta property="og:url" content="https://chordsofguitar.com" />
             <meta property="og:type" content="website" />
-            <meta property="og:image" content="/icons/icon-512x512.png" />
+            <meta property="og:image" content="https://chordsofguitar.com/og-default.png" />
 
             {/* Favicon */}
             <link rel="icon" href="/favicon.ico" />

@@ -4,18 +4,13 @@ import SEO from "@/components/SEO";
 import ChordDiagram from "@/components/Chord/ChordDiagram";
 import { CATEGORY_ORDER, CHORD_INDEX, type ChordCategory } from "@/helpers/chordSearch";
 
-export const KEYS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+import { KEYS, keyPath } from "@/helpers/keyPaths";
+
+export { KEYS, keySlug, keyFromSlug, keyPath } from "@/helpers/keyPaths";
 const FILTERS: ("All" | ChordCategory)[] = ["All", ...CATEGORY_ORDER];
 
 // Alternate spellings, so "Db guitar chords" also matches the C# page
 const ENHARMONIC: Record<string, string> = { "C#": "Db", Eb: "D#", "F#": "Gb", Ab: "G#", Bb: "A#" };
-
-// URL-safe form of a key ("C#" → "csharp")
-export const keySlug = (k: string) => k.toLowerCase().replace("#", "sharp");
-export const keyFromSlug = (s?: string | string[]) => KEYS.find((k) => keySlug(k) === String(s ?? "").toLowerCase());
-
-// C lives at /chords; every other key has its own pre-rendered page
-export const keyPath = (k: string) => (k === "C" ? "/chords" : `/chords/key/${keySlug(k)}`);
 
 export default function ChordLibrary({ chordKey }: { chordKey: string }) {
   const [filter, setFilter] = React.useState<(typeof FILTERS)[number]>("All");

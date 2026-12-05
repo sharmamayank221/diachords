@@ -1,9 +1,29 @@
 import React from "react";
-import SEO, { createWebPageSchema, createHowToSchema } from "@/components/SEO";
+import SEO, { createWebPageSchema, createHowToSchema, createFaqSchema } from "@/components/SEO";
+import ToolFaq, { type FaqItem } from "@/components/ToolFaq";
 import dynamic from "next/dynamic";
 
 // Microphone + Tone.js only exist in the browser
 const Tuner = dynamic(() => import("@/components/Tuner/Tuner"), { ssr: false });
+
+const FAQS: FaqItem[] = [
+  {
+    q: "What is standard guitar tuning?",
+    a: "Standard tuning is E A D G B E, from the thickest (low E) string to the thinnest (high E) string. This tuner also supports alternate tunings such as drop D and half-step down.",
+  },
+  {
+    q: "How does the online guitar tuner work?",
+    a: "It listens through your device's microphone, detects the pitch of the string you play and shows how many cents sharp or flat it is. Tune each string until the needle is centered.",
+  },
+  {
+    q: "Why won't the tuner hear my guitar?",
+    a: "Allow microphone access when your browser asks, play one string at a time, and keep the guitar close to the microphone in a quiet room. For an electric guitar, put it near the amp's speaker.",
+  },
+  {
+    q: "Which order should I tune the strings in?",
+    a: "Start with the low E string and work up to the high E. Then play a chord and re-check each string, because tightening one string can shift the others slightly.",
+  },
+];
 
 function TunerPage() {
   const jsonLd = [
@@ -23,6 +43,7 @@ function TunerPage() {
         "Repeat for all 6 strings: E A D G B E",
       ]
     ),
+    createFaqSchema(FAQS),
   ];
 
   return (
@@ -50,6 +71,7 @@ function TunerPage() {
         </p>
         <Tuner />
       </div>
+      <ToolFaq title="Guitar tuner FAQ" items={FAQS} current="/tuner" />
     </>
   );
 }

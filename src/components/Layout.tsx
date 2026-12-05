@@ -2,6 +2,7 @@ import React from "react";
 import Footer from "./Footer";
 import Header from "./Header";
 import TabBar from "./Native/TabBar";
+import InstallPrompt from "./InstallPrompt";
 import { IS_NATIVE_APP } from "@/lib/native";
 
 export default function Layout({ children }: any) {
@@ -19,6 +20,7 @@ export default function Layout({ children }: any) {
       <Header />
       <main style={{ backgroundColor: "#000" }}>{children}</main>
       <Footer />
+      <InstallPrompt />
     </div>
   );
 }

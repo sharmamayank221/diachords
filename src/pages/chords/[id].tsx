@@ -1,4 +1,9 @@
+import { useEffect } from "react";
 import Link from "next/link";
+import { keyPath } from "@/helpers/keyPaths";
+import { track } from "@/lib/analytics";
+import RecentChords from "@/components/RecentChords";
+import { addRecentChord } from "@/lib/recentChords";
 import { GetStaticPaths, GetStaticProps, GetStaticPropsContext } from "next";
 
 import getIDs from "@/helpers/getIDs";
@@ -14,6 +19,11 @@ import { getChordSeo } from "@/helpers/chordSeo";
 export default function Chord({ chordData }: { chordData: A }) {
   const seo = getChordSeo(chordData);
   const suffixName = seo.fullName.slice(chordData.key.length).trim();
+
+  // remember this chord (in this browser only) for the "pick up where you left off" lists
+  useEffect(() => {
+    addRecentChord({ href: `/chords/${chordData.id}`, display: seo.display });
+  }, [chordData.id, seo.display]);
 
   return (
     <>
@@ -55,6 +65,34 @@ export default function Chord({ chordData }: { chordData: A }) {
           </div>
         </section>
 
+
+        {/* Practice this chord: sends readers on to the tools (also internal links for crawlers) */}
+        <section aria-labelledby="practice-chord" className="mt-12">
+          <h2 id="practice-chord" className="font-Lora text-xl">
+            Practice {seo.display}
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {[
+              { href: "/metronome", label: "Practice changes with the metronome" },
+              { href: "/jam", label: "Jam along with a backing track" },
+              { href: "/scales", label: `Find ${chordData.key} scales` },
+              { href: "/tuner", label: "Tune your guitar first" },
+            ].map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  onClick={() => track("chord_page_cta", { chord: seo.display, to: l.href })}
+                  className="inline-flex h-9 px-3.5 items-center rounded-full bg-[#161616] hover:bg-[#222] font-Inter text-sm"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <RecentChords exclude={`/chords/${chordData.id}`} heading="Recently viewed" className="mt-12" />
+
         {/* Related chords: also gives crawlers a path to every chord page */}
         <nav aria-label="Related chords" className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
           {seo.sameRoot.length > 0 && (
@@ -69,7 +107,7 @@ export default function Chord({ chordData }: { chordData: A }) {
                   </li>
                 ))}
                 <li>
-                  <Link href={`/chords?key=${chordData.key.toLowerCase().replace("#", "sharp")}`} className="inline-flex h-9 px-3.5 items-center rounded-full font-Inter text-sm text-[#1BD79E] hover:underline">
+                  <Link href={keyPath(chordData.key)} className="inline-flex h-9 px-3.5 items-center rounded-full font-Inter text-sm text-[#1BD79E] hover:underline">
                     All {chordData.key} chords →
                   </Link>
                 </li>
