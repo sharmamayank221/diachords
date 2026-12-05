@@ -1,8 +1,10 @@
+import { isAutomated } from "./isAutomated";
+
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
 
 // Log pageviews
 export const pageview = (url: string) => {
-  if (typeof window !== "undefined" && window.gtag && GA_MEASUREMENT_ID) {
+  if (typeof window !== "undefined" && window.gtag && GA_MEASUREMENT_ID && !isAutomated()) {
     window.gtag("config", GA_MEASUREMENT_ID, {
       page_path: url,
     });
@@ -21,7 +23,7 @@ export const event = ({
   label?: string;
   value?: number;
 }) => {
-  if (typeof window !== "undefined" && window.gtag) {
+  if (typeof window !== "undefined" && window.gtag && !isAutomated()) {
     window.gtag("event", action, {
       event_category: category,
       event_label: label,
