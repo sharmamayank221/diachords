@@ -30,6 +30,7 @@ import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
 import { AuthProvider } from "@/contexts/AuthContext";
 import * as gtag from "@/lib/gtag";
+import { isAutomated, AUTOMATION_UA_SOURCE } from "@/lib/isAutomated";
 
 patchBundledFetch();
 patchMicAudioSession();
@@ -41,6 +42,8 @@ if (typeof window !== "undefined") {
     person_profiles: "identified_only",
     loaded: (posthog) => {
       if (process.env.NODE_ENV === "development") posthog.debug();
+      // headless browsers and crawlers shouldn't count as users
+      if (isAutomated()) posthog.opt_out_capturing();
     },
   });
 }
@@ -88,6 +91,10 @@ export default function App({ Component, pageProps }: AppProps) {
             strategy="afterInteractive"
             dangerouslySetInnerHTML={{
               __html: `
+                // skip analytics for headless browsers and crawlers (GA's own opt-out switch)
+                if (navigator.webdriver || new RegExp(${JSON.stringify(AUTOMATION_UA_SOURCE)}, 'i').test(navigator.userAgent || '')) {
+                  window['ga-disable-${gtag.GA_MEASUREMENT_ID}'] = true;
+                }
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
